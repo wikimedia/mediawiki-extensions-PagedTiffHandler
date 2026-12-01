@@ -24,7 +24,6 @@ namespace MediaWiki\Extension\PagedTiffHandler;
 
 use LogicException;
 use MediaWiki\Config\Config;
-use MediaWiki\Context\IContextSource;
 use MediaWiki\Context\RequestContext;
 use MediaWiki\FileRepo\File\File;
 use MediaWiki\MainConfigNames;
@@ -79,26 +78,17 @@ class PagedTiffHandler extends TransformationalImageHandler {
 		$this->statsFactory = $services->getStatsFactory();
 	}
 
-	/**
-	 * @return bool
-	 */
+	/** @inheritDoc */
 	public function isEnabled() {
 		return true;
 	}
 
-	/**
-	 * @param File $img
-	 * @return bool
-	 */
+	/** @inheritDoc */
 	public function mustRender( $img ) {
 		return true;
 	}
 
-	/**
-	 * Does the file format support multi-page documents?
-	 * @param File $img
-	 * @return bool
-	 */
+	/** @inheritDoc */
 	public function isMultiPage( $img ) {
 		return true;
 	}
@@ -236,11 +226,7 @@ class PagedTiffHandler extends TransformationalImageHandler {
 		return "{$params['lossy']}-page{$params['page']}-{$width}px";
 	}
 
-	/**
-	 * Parses parameter string into an array.
-	 * @param string $str
-	 * @return array|false
-	 */
+	/** @inheritDoc */
 	public function parseParamString( $str ) {
 		if ( preg_match( '/^(\w+)-page(\d+)-(\d+)px$/', $str, $matches ) ) {
 			return [ 'width' => $matches[3], 'page' => $matches[2], 'lossy' => $matches[1] ];
@@ -460,13 +446,7 @@ class PagedTiffHandler extends TransformationalImageHandler {
 		}
 	}
 
-	/**
-	 * Get the thumbnail extension and MIME type for a given source MIME type
-	 * @param string $ext
-	 * @param string $mime
-	 * @param array|null $params
-	 * @return array thumbnail extension and MIME type
-	 */
+	/** @inheritDoc */
 	public function getThumbType( $ext, $mime, $params = null ) {
 		// Make sure the file is actually a tiff image
 		$tiffImageThumbType = parent::getThumbType( $ext, $mime, $params );
@@ -572,11 +552,7 @@ class PagedTiffHandler extends TransformationalImageHandler {
 		return $this->getMediaTransformError( $errorParams, Message::newFromSpecifier( $msg )->text() );
 	}
 
-	/**
-	 * @param MediaHandlerState $state
-	 * @param string $path
-	 * @return array
-	 */
+	/** @inheritDoc */
 	public function getSizeAndMetadata( $state, $path ) {
 		$metadata = $state->getHandlerState( 'TiffMetaArray' );
 		if ( !$metadata ) {
@@ -599,12 +575,7 @@ class PagedTiffHandler extends TransformationalImageHandler {
 		];
 	}
 
-	/**
-	 * Check if the metadata string is valid for this handler.
-	 * If it returns false, Image will reload the metadata from the file and update the database
-	 * @param File $image
-	 * @return bool
-	 */
+	/** @inheritDoc */
 	public function isFileMetadataValid( $image ) {
 		$metadata = $image->getMetadataArray();
 		if ( isset( $metadata['errors'] ) ) {
@@ -622,28 +593,7 @@ class PagedTiffHandler extends TransformationalImageHandler {
 		return self::METADATA_GOOD;
 	}
 
-	/**
-	 * Get an array structure that looks like this:
-	 *
-	 * [
-	 *  'visible' => [
-	 *    'Human-readable name' => 'Human readable value',
-	 *    ...
-	 *  ],
-	 *  'collapsed' => [
-	 *    'Human-readable name' => 'Human readable value',
-	 *    ...
-	 *  ]
-	 * ]
-	 * The UI will format this into a table where the visible fields are always
-	 * visible, and the collapsed fields are optionally visible.
-	 *
-	 * The function should return false if there is no metadata to display.
-	 *
-	 * @param File $image
-	 * @param IContextSource|false $context Context to use (optional)
-	 * @return array|false
-	 */
+	/** @inheritDoc */
 	public function formatMetadata( $image, $context = false ) {
 		$result = [
 			'visible' => [],
@@ -754,10 +704,7 @@ class PagedTiffHandler extends TransformationalImageHandler {
 		return PagedTiffImage::getPageSize( $data, $page );
 	}
 
-	/**
-	 * @param File $file
-	 * @return bool
-	 */
+	/** @inheritDoc */
 	public function isExpensiveToThumbnail( $file ) {
 		return $file->getSize() > self::EXPENSIVE_SIZE_LIMIT;
 	}
