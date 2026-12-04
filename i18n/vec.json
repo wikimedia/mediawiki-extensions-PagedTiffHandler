@@ -1,0 +1,21 @@
+{
+	"@metadata": {
+		"authors": [
+			"Vajotwo"
+		]
+	},
+	"tiff-desc": "Gestor par vardar file TIFF cofà imàjini",
+	"tiff_no_metadata": "Inposìbiłe recuperar i metadati da’l TIFF",
+	"tiff_page_error": "Nùmaro de pàjina fora da l’intervało",
+	"tiff_too_many_embed_files": "L’imàjine ła contien masa file incorporà.",
+	"tiff_sourcefile_too_large": "Ła rixołusion de’l file de orìxene ła xe masa granda.\nNo vegnarà xenerà nissuna miniadura.",
+	"tiff_targetfile_too_large": "Ła rixołusion de’l file de destinasion ła xe masa granda.\nNo vegnarà xenerà nissuna miniadura.",
+	"tiff_file_too_large": "El file cargà el xe masa grando e el xe stà refudà.",
+	"tiff_out_of_service": "No se ga podesto ełaborar el file cargà.\nImageMagick no’l xe disponìbiłe.",
+	"tiff_too_much_meta": "I metadati i ciapa masa spasio.",
+	"tiff_error_cached": "Sto file el se poł vixuałixar da novo soło dopo l’intervało de cache.",
+	"tiff_size_error": "Ła dimension dichiarà de’l file no ła corisponde a ła dimension efetiva.",
+	"tiff_script_detected": "El file cargà el contien script.",
+	"tiff_bad_file": "El file cargà el contien erori: $1",
+	"tiff_invalid_file": "El file cargà no’l xe un file TIFF vàłido."
+}
