@@ -1,0 +1,21 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"tiff-desc": "تصویر موڈ وچ TIFF فائلاں ݙیکھݨ دا ہینڈلر",
+	"tiff_no_metadata": "TIFF کنوں میٹا ڈیٹا کائنی مل سڳدا",
+	"tiff_page_error": "صفحہ نمبر حد وچ کائنی",
+	"tiff_too_many_embed_files": "تصویر وچ ٻہوں ودھ شامل فائلاں ہن۔",
+	"tiff_sourcefile_too_large": "ماخذ فائل دی ریزولوشن ٻہوں ودھ ہے۔ کوئی تھمب نیل کائنی بݨسی۔",
+	"tiff_targetfile_too_large": "ہدف فائل دی ریزولوشن ٻہوں ودھ ہے۔ کوئی تھمب نیل کائنی بݨسی۔",
+	"tiff_file_too_large": "اپ لوڈ تھئی فائل ٻہوں وݙی ہے تے رد کر ݙتی ڳئی۔",
+	"tiff_out_of_service": "اپ لوڈ تھئی فائل تے کارروائی کائنی تھی سڳی۔ ImageMagick دستیاب کائنی۔",
+	"tiff_too_much_meta": "میٹا ڈیٹا ٻہوں ودھ جاہ ورتیندے۔",
+	"tiff_error_cached": "ایہ فائل صرف کیشنگ وقفے دے بعد ولا بݨائی ونڄ سڳدی ہے۔",
+	"tiff_size_error": "ݙسایا ڳیا فائل سائز اصل فائل سائز نال کائنی ملدا۔",
+	"tiff_script_detected": "اپ لوڈ تھئی فائل وچ اسکرپٹاں ہن۔",
+	"tiff_bad_file": "اپ لوڈ تھئی فائل وچ خرابیاں ہن: $1",
+	"tiff_invalid_file": "اپ لوڈ تھئی فائل درست TIFF فائل کائنی۔"
+}
