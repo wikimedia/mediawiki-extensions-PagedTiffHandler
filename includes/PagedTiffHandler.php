@@ -26,6 +26,7 @@ use LogicException;
 use MediaWiki\Config\Config;
 use MediaWiki\Context\RequestContext;
 use MediaWiki\FileRepo\File\File;
+use MediaWiki\FileRepo\File\FileMetadataSource;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Media\FormatMetadata;
 use MediaWiki\Media\MediaHandlerState;
@@ -462,13 +463,9 @@ class PagedTiffHandler extends TransformationalImageHandler {
 		}
 	}
 
-	/**
-	 * Returns the number of available pages/embedded files
-	 * @param File $image
-	 * @return int
-	 */
-	public function pageCount( File $image ) {
-		$data = $image->getMetadataArray();
+	/** @inheritDoc */
+	public function getPageCount( FileMetadataSource $file ) {
+		$data = $file->getMetadataArray();
 		if ( $this->isMetadataError( $data ) ) {
 			return 1;
 		}

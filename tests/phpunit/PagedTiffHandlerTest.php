@@ -230,9 +230,9 @@ class PagedTiffHandlerTest extends MediaWikiMediaTestCase {
 		$this->assertEquals( 'image/png', $type[1] );
 	}
 
-	public function testPageCount() {
-		$this->assertEquals( 7, $this->handler->pageCount( $this->multipage_image ) );
-		$this->assertSame( 1, $this->handler->pageCount( $this->mhz_image ) );
+	public function testGetPageCount() {
+		$this->assertEquals( 7, $this->handler->getPageCount( $this->multipage_image ) );
+		$this->assertSame( 1, $this->handler->getPageCount( $this->mhz_image ) );
 	}
 
 	public function testGetPageDimensions() {
